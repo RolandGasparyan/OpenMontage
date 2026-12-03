@@ -8,12 +8,10 @@ from __future__ import annotations
 
 import json
 import os
-import threading
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
-
-_WRITE_LOCK = threading.Lock()
 
 _REQUEST_FIELDS = (
     "mode",
@@ -170,23 +168,28 @@ def list_capabilities(
     }
 
 
-def list_requests(limit: int = 20) -> list[dict[str, Any]]:
+def list_requests(limit: int | None = 20) -> list[dict[str, Any]]:
     root = requests_dir()
     if not root.is_dir():
         return []
-    cap = max(1, min(int(limit), 100))
+    cap = None if limit is None else max(1, min(int(limit), 100))
     records: list[dict[str, Any]] = []
-    for path in sorted(root.glob("*.json"), reverse=True):
+    for path in root.glob("*.json"):
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
+            updated = path.stat().st_mtime
+        except (OSError, UnicodeError, json.JSONDecodeError):
             continue
         if isinstance(record, dict):
-            record["updated"] = path.stat().st_mtime
+            record["updated"] = updated
             records.append(record)
-        if len(records) >= cap:
-            break
-    return records
+
+    def created_at(record: dict[str, Any]) -> float:
+        value = record.get("created")
+        return float(value) if isinstance(value, (int, float)) else record["updated"]
+
+    records.sort(key=created_at, reverse=True)
+    return records[:cap]
 
 
 def submit_request(prompt: str, **fields: Any) -> dict[str, Any]:
@@ -211,18 +214,33 @@ def submit_request(prompt: str, **fields: Any) -> dict[str, Any]:
 
     root = requests_dir()
     root.mkdir(parents=True, exist_ok=True)
-    with _WRITE_LOCK:
-        stamp = time.strftime("%Y%m%d-%H%M%S")
-        request_id = stamp
-        path = root / f"{request_id}.json"
-        suffix = 2
-        while path.exists():
-            request_id = f"{stamp}-{suffix}"
-            path = root / f"{request_id}.json"
-            suffix += 1
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    suffix = 1
+    while True:
+        request_id = stamp if suffix == 1 else f"{stamp}-{suffix}"
         record["id"] = request_id
-        path.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
-    return record
+        path = root / f"{request_id}.json"
+        # Publish a complete record atomically, without replacing an existing
+        # request. A process-local lock cannot protect Studio and MCP workers.
+        temp_path = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=root,
+                prefix=".request-", suffix=".tmp", delete=False,
+            ) as temp:
+                temp_path = Path(temp.name)
+                json.dump(record, temp, ensure_ascii=False, indent=2)
+                temp.flush()
+                os.fsync(temp.fileno())
+            try:
+                os.link(temp_path, path)
+            except FileExistsError:
+                suffix += 1
+                continue
+            return record
+        finally:
+            if temp_path is not None:
+                temp_path.unlink(missing_ok=True)
 
 
 def requests_dir() -> Path:

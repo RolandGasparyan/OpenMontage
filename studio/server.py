@@ -8,17 +8,15 @@ that Hermes picks up. Run:
 from __future__ import annotations
 
 import json
-import time
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse
 
 from backlot.state import PROJECTS_DIR, list_projects, load_board_state
+from openmontage_mcp.service import ServiceError, list_requests, submit_request
 
 STUDIO_DIR = Path(__file__).resolve().parent
-REQUESTS_DIR = STUDIO_DIR / "requests"
-REQUESTS_DIR.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(title="Montage Studio")
 
@@ -111,51 +109,25 @@ def _video_seconds(value: object) -> int:
 
 @app.get("/api/requests")
 def requests_list() -> list:
-    out = []
-    for f in sorted(REQUESTS_DIR.glob("*.json"), reverse=True):
-        try:
-            rec = json.loads(f.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
-        rec["updated"] = f.stat().st_mtime        # real: last status write
-        if rec.get("status") in ("queued", "started"):
-            if rec.get("eta_seconds") is None:
-                rec["eta_estimate"] = max(
-                    EST_MIN, min(EST_MAX, int(_video_seconds(rec.get("duration")) * EST_PER_VIDEO_SECOND))
-                )
-        out.append(rec)
-    return out
+    records = list_requests(limit=None)
+    for rec in records:
+        if rec.get("status") in ("queued", "started") and rec.get("eta_seconds") is None:
+            rec["eta_estimate"] = max(
+                EST_MIN, min(EST_MAX, int(_video_seconds(rec.get("duration")) * EST_PER_VIDEO_SECOND))
+            )
+    return records
 
 
 @app.post("/api/request")
 async def new_request(request: Request) -> dict:
     try:
         data = await request.json()
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, UnicodeError):
         raise HTTPException(status_code=400, detail="invalid json")
-    prompt = str(data.get("prompt") or "").strip()
-    if not prompt:
-        raise HTTPException(status_code=400, detail="empty prompt")
-    rid = time.strftime("%Y%m%d-%H%M%S")
-    # Persist the full control set from the studio UI (film setup, camera,
-    # color, lighting, pipeline, resolution, aspect, duration, audio,
-    # variants, references) alongside the prompt.
-    ALLOWED = {
-        "mode", "style", "camera", "color", "lighting", "pipeline",
-        "resolution", "aspect", "duration", "audio", "variants", "references",
-    }
-    rec: dict = {
-        "id": rid,
-        "prompt": prompt,
-        "status": "queued",
-        "created": time.time(),
-    }
-    for key in ALLOWED:
-        if data.get(key) is not None:
-            rec[key] = data[key]
-    rec.setdefault("duration", "60s")
-    rec.setdefault("style", "cinematic")
-    (REQUESTS_DIR / f"{rid}.json").write_text(
-        json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    return rec
+    if not isinstance(data, dict):
+        raise HTTPException(status_code=400, detail="expected a JSON object")
+    prompt = data.pop("prompt", "")
+    try:
+        return submit_request(prompt, **data)
+    except ServiceError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
