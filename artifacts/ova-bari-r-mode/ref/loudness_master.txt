@@ -1,0 +1,29 @@
+Input #0, wav, from '/Users/roland/Documents/Codex/2026-12-03/https-higgsfield-ai-asset-video-https/outputs/OVA-BARI-ASTRA/OVA-BARI-SYNC-48k24.wav':
+  Metadata:
+    encoder         : Lavf63.1.101
+  Duration: 00:02:27.83, bitrate: 2304 kb/s
+  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s24le (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf63.1.101
+  Stream #0:0: Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s
+    Metadata:
+      encoder         : Lavc63.1.101 pcm_s16le
+size=N/A time=00:00:17.50 bitrate=N/A speed=34.7x elapsed=0:00:00.50    size=N/A time=00:00:35.80 bitrate=N/A speed=35.4x elapsed=0:00:01.01    size=N/A time=00:00:54.00 bitrate=N/A speed=35.7x elapsed=0:00:01.51    size=N/A time=00:01:12.20 bitrate=N/A speed=35.8x elapsed=0:00:02.01    size=N/A time=00:01:30.30 bitrate=N/A speed=35.8x elapsed=0:00:02.52    size=N/A time=00:01:48.50 bitrate=N/A speed=35.9x elapsed=0:00:03.02    size=N/A time=00:02:06.80 bitrate=N/A speed=  36x elapsed=0:00:03.52    size=N/A time=00:02:24.90 bitrate=N/A speed=  36x elapsed=0:00:04.02    [Parsed_loudnorm_0 @ 0x14cb04d50] 
+{
+	"input_i" : "-14.04",
+	"input_tp" : "-1.96",
+	"input_lra" : "15.10",
+	"input_thresh" : "-24.80",
+	"output_i" : "-23.08",
+	"output_tp" : "-3.88",
+	"output_lra" : "5.60",
+	"output_thresh" : "-33.23",
+	"normalization_type" : "dynamic",
+	"target_offset" : "-0.92"
+}
+[out#0/null @ 0x14c80e7c0] video:0KiB audio:110875KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:02:27.90 bitrate=N/A speed=36.4x elapsed=0:00:04.06    

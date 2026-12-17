@@ -1,0 +1,29 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/Users/roland/Documents/Codex/2026-12-03/https-higgsfield-ai-asset-video-https/outputs/OVA-BARI-ASTRA/OVA-BARI-ASTRA-1080p.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.101
+  Duration: 00:02:27.83, start: 0.000000, bitrate: 12769 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 12442 kb/s, 24 fps, 24 tbr, 24k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.101 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 321 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.101
+  Stream #0:0(und): Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 24 fps, 24 tbn (default)
+    Metadata:
+      encoder         : Lavc63.1.101 wrapped_avframe
+      handler_name    : VideoHandler
+frame=  252 fps=0.0 q=-0.0 size=N/A time=00:00:10.50 bitrate=N/A speed=20.8x elapsed=0:00:00.50    frame=  528 fps=523 q=-0.0 size=N/A time=00:00:22.00 bitrate=N/A speed=21.8x elapsed=0:00:01.01    frame=  803 fps=530 q=-0.0 size=N/A time=00:00:33.45 bitrate=N/A speed=22.1x elapsed=0:00:01.51    frame= 1056 fps=523 q=-0.0 size=N/A time=00:00:44.00 bitrate=N/A speed=21.8x elapsed=0:00:02.01    frame= 1312 fps=520 q=-0.0 size=N/A time=00:00:54.66 bitrate=N/A speed=21.7x elapsed=0:00:02.52    frame= 1571 fps=519 q=-0.0 size=N/A time=00:01:05.45 bitrate=N/A speed=21.6x elapsed=0:00:03.02    frame= 1811 fps=513 q=-0.0 size=N/A time=00:01:15.45 bitrate=N/A speed=21.4x elapsed=0:00:03.53    frame= 2088 fps=518 q=-0.0 size=N/A time=00:01:27.00 bitrate=N/A speed=21.6x elapsed=0:00:04.03    frame= 2376 fps=524 q=-0.0 size=N/A time=00:01:39.00 bitrate=N/A speed=21.8x elapsed=0:00:04.53    frame= 2616 fps=519 q=-0.0 size=N/A time=00:01:49.00 bitrate=N/A speed=21.6x elapsed=0:00:05.04    frame= 2867 fps=517 q=-0.0 size=N/A time=00:01:59.45 bitrate=N/A speed=21.5x elapsed=0:00:05.54    frame= 3120 fps=516 q=-0.0 size=N/A time=00:02:10.00 bitrate=N/A speed=21.5x elapsed=0:00:06.05    frame= 3395 fps=518 q=-0.0 size=N/A time=00:02:21.45 bitrate=N/A speed=21.6x elapsed=0:00:06.55    [out#0/null @ 0x1421047d0] video:1469KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame= 3548 fps=521 q=-0.0 Lsize=N/A time=00:02:27.83 bitrate=N/A speed=21.7x elapsed=0:00:06.80    

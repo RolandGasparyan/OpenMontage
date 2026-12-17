@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "artifacts/_schema/evidence.schema.json",
+  "title": "Studio evidence pair",
+  "type": "object",
+  "required": ["task_id", "engine", "seat", "verdict", "rows"],
+  "properties": {
+    "task_id": { "type": "string" },
+    "engine": { "type": "string", "enum": ["cursor", "codex", "claude", "grok", "local"] },
+    "seat": { "type": "string" },
+    "verdict": { "type": "string", "enum": ["PASS", "FAIL", "UNVERIFIED", "PARTIAL"] },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["criterion", "command", "output_hash", "verdict"],
+        "properties": {
+          "criterion": { "type": "string" },
+          "command": { "type": "string", "minLength": 1 },
+          "output_hash": { "type": "string", "minLength": 1 },
+          "output": { "type": "string" },
+          "verdict": { "type": "string", "enum": ["PASS", "FAIL", "UNVERIFIED", "PARTIAL"] }
+        }
+      }
+    },
+    "files_changed": { "type": "array", "items": { "type": "string" } },
+    "rollback_command": { "type": "string" },
+    "unverified_items": { "type": "array", "items": { "type": "string" } },
+    "residual_risk": { "type": "string" },
+    "next_step": { "type": "string" }
+  }
+}

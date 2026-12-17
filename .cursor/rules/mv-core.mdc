@@ -1,0 +1,13 @@
+---
+description: Studio music video - the 12 hard numbers and the gate order
+alwaysApply: true
+---
+D01 runtime = master, frame-accurate, cut on BEATGRID.csv. D02 23.976/24.000, 180-degree shutter default.
+D03 ASL inside the genre band declared at G1, measured in seconds and bars, or declared in DEVIATIONS.csv.
+D04 one sustained take >= 15 s per scene. D05 slow motion <= 12%, ramps <= 2 motivated.
+D06 every camera move has a MOTIVE. D07 <= 5 locations with dramatic function.
+D08 named WANT, OBSTACLE, state change A->B. D09 every key light names its source.
+D10 ACEScct, one show LUT, skin DeltaE <= 3. D11 diegetic layer per scene, room tone >= 60 s.
+D12 -14.0 LUFS +/- 0.5, TP <= -1.0 dBTP, duration +/- 1 frame, sha256 in MANIFEST.
+Also hard at their gates, measured: flash rate <= 3 Hz, captions, safe zones, 9:16 as a separate edit, AI-tells when AI picture is used.
+Gate order G0 G0.5 G1 G1r G2-G12 is fixed. A number without tool output is UNVERIFIED, not a claim.

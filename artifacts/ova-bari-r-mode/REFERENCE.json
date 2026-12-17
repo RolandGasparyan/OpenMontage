@@ -1,0 +1,234 @@
+{
+  "version": "1.0",
+  "task": "ova-bari-r-mode",
+  "reference_video": "/Users/roland/Documents/Codex/2026-12-03/https-higgsfield-ai-asset-video-https/outputs/OVA-BARI-ASTRA/OVA-BARI-ASTRA-1080p.mp4",
+  "reference_sha256": "b1720eff40ab6a898c7605a054ddd3b7aa6f93dde4607f2b83bf45680938ed98",
+  "master_audio": "/Users/roland/Documents/Codex/2026-12-03/https-higgsfield-ai-asset-video-https/outputs/OVA-BARI-ASTRA/OVA-BARI-SYNC-48k24.wav",
+  "master_audio_sha256": "4e9c0857881b6d4def56495220291fad3757e9394e570841cc1cc22a2d0dd6cc",
+  "artist": "REINCARNATION / Roland Gasparyan",
+  "track": "Ո՞վ ա բարի",
+  "platform": "youtube",
+  "artist_on_camera": false,
+  "lock": "R1_DRAFT",
+  "axes": [
+    {
+      "id": 1,
+      "axis": "Runtime & beat grid",
+      "kind": "IDENTITY",
+      "tolerance": "+/- 0.0 s runtime",
+      "reference_value": {
+        "duration_s": 147.83,
+        "fps": 24,
+        "cuts": 24,
+        "shots": 25,
+        "cuts_per_10s": 1.6235,
+        "beat_grid_bpm": 120.0,
+        "beat_period_s": 0.5,
+        "beat_phase_s": 0.0375,
+        "librosa_tempo_bpm": 117.454,
+        "librosa_first_onset_s": 16.602
+      },
+      "new_value": null,
+      "delta": null,
+      "declared": "n",
+      "owner": "ORCH-09"
+    },
+    {
+      "id": 2,
+      "axis": "ASL distribution",
+      "kind": "IDENTITY",
+      "tolerance": "+/- 15%",
+      "reference_value": {
+        "mean_s": 5.9132,
+        "median_s": 6.0,
+        "min_s": 3.375,
+        "max_s": 18.288333
+      },
+      "new_value": null,
+      "delta": null,
+      "declared": "n",
+      "owner": "ORCH-11"
+    },
+    {
+      "id": 3,
+      "axis": "Cut grammar",
+      "kind": "IDENTITY",
+      "tolerance": "+/- 10 pts",
+      "reference_value": {
+        "grid": "120.000 bpm, phase 0.0375 s, tolerance 0.080 s",
+        "on_beat_count": 20,
+        "on_beat_pct": 83.3,
+        "off_beat_count": 4,
+        "off_beat_pct": 16.7,
+        "off_beat_cuts_s": [9.208333, 12.916667, 16.291667, 112.291667],
+        "six_second_holds": 16,
+        "cut_on_action_note": "counted from stills only after QI; not scored in this draft"
+      },
+      "new_value": null,
+      "delta": null,
+      "declared": "n",
+      "owner": "ORCH-11"
+    },
+    {
+      "id": 4,
+      "axis": "Shot scale mix",
+      "kind": "IDENTITY",
+      "tolerance": "+/- 10 pts",
+      "reference_value": {
+        "n_shots": 25,
+        "ECU": {"count": 4, "pct": 16.0},
+        "CU": {"count": 3, "pct": 12.0},
+        "MS": {"count": 9, "pct": 36.0},
+        "WS": {"count": 8, "pct": 32.0},
+        "EWS": {"count": 1, "pct": 4.0},
+        "source": "shot 1 mid still + 24 cut stills"
+      },
+      "new_value": null,
+      "delta": null,
+      "declared": "n",
+      "owner": "ORCH-03"
+    },
+    {
+      "id": 5,
+      "axis": "Movement inventory",
+      "kind": "IDENTITY",
+      "tolerance": "+/- 10 pts",
+      "reference_value": {
+        "static_pct": 100.0,
+        "handheld_pct": 0.0,
+        "dolly_pct": 0.0,
+        "crane_pct": 0.0,
+        "steadicam_pct": 0.0,
+        "mean_move_duration_s": 0.0,
+        "source": "1 fps contact sheets; framing holds inside each shot",
+        "subject_mad_0_5s_median": 10.165
+      },
+      "new_value": null,
+      "delta": null,
+      "declared": "n",
+      "owner": "ORCH-03"
+    },
+    {
+      "id": 6,
+      "axis": "Lens & depth feel",
+      "kind": "IDENTITY",
+      "tolerance": "+/- 1 family",
+      "reference_value": {
+        "aspect_ratio": "16:9",
+        "focal_families": ["macro_ecu", "portrait_cu_ms", "wide_establish"],
+        "dominant_family": "portrait_cu_ms",
+        "dof_by_scale": {
+          "ECU_CU": "shallow",
+          "MS": "medium",
+          "WS_EWS": "deep"
+        }
+      },
+      "new_value": null,
+      "delta": null,
+      "declared": "n",
+      "owner": "ORCH-03"
+    },
+    {
+      "id": 7,
+      "axis": "Palette",
+      "kind": "IDENTITY",
+      "tolerance": "same family",
+      "reference_value": {
+        "family": "warm_wood_burgundy_amber_low_key",
+        "yavg_median": 66.608,
+        "satavg_median": 15.776,
+        "yavg_min": 56.335,
+        "yavg_max": 78.231,
+        "satavg_min": 8.847,
+        "satavg_max": 20.592,
+        "skin_ref": "painted wood flesh, warm amber key, no live-action skin"
+      },
+      "new_value": null,
+      "delta": null,
+      "declared": "n",
+      "owner": "ORCH-13"
+    },
+    {
+      "id": 8,
+      "axis": "Light logic",
+      "kind": "CRAFT",
+      "tolerance": "raise ratio discipline",
+      "reference_value": {
+        "sources": "practical table lamps and hanging hall lamps",
+        "key": "warm practical, often camera-left or overhead",
+        "unnamed_sources": "not counted as 0; hall fill exists without a named lamp in several wides"
+      },
+      "new_value": null,
+      "delta": null,
+      "declared": "n",
+      "owner": "ORCH-04"
+    },
+    {
+      "id": 9,
+      "axis": "Locations & dressing",
+      "kind": "CRAFT",
+      "tolerance": "<= ref count",
+      "reference_value": {
+        "count": 1,
+        "function": "wooden courtroom / trial hall"
+      },
+      "new_value": null,
+      "delta": null,
+      "declared": "n",
+      "owner": "ORCH-05"
+    },
+    {
+      "id": 10,
+      "axis": "Performance mode",
+      "kind": "IDENTITY",
+      "tolerance": "+/- 10 pts",
+      "reference_value": {
+        "lip_sync_pct": 32.61,
+        "dance_pct": 0.0,
+        "narrative_pct": 67.39,
+        "lip_sync_shots": [1, 2, 11, 12, 19, 21, 25],
+        "artist_on_camera": false
+      },
+      "new_value": null,
+      "delta": null,
+      "declared": "n",
+      "owner": "ORCH-02"
+    },
+    {
+      "id": 11,
+      "axis": "Sound architecture",
+      "kind": "CRAFT",
+      "tolerance": ">= ref",
+      "reference_value": {
+        "bed": "stereo song master, vocal + instrumental",
+        "sample_rate": 48000,
+        "channels": 2,
+        "diegetic_layers_per_10s": 0,
+        "transitions": "hard picture cuts under continuous song",
+        "input_i": -14.04,
+        "input_tp": -1.96,
+        "input_lra": 15.10
+      },
+      "new_value": null,
+      "delta": null,
+      "declared": "n",
+      "owner": "ORCH-10"
+    },
+    {
+      "id": 12,
+      "axis": "Text/graphics/VFX",
+      "kind": "CRAFT",
+      "tolerance": "invisible craft",
+      "reference_value": {
+        "titles": 0,
+        "lyric_cards": 0,
+        "vfx": ["ending light column", "giant wooden and metal hands", "amber eye in wall crack"],
+        "method": "practical puppet and in-camera light, already in the locked picture"
+      },
+      "new_value": null,
+      "delta": null,
+      "declared": "n",
+      "owner": "ORCH-12"
+    }
+  ]
+}

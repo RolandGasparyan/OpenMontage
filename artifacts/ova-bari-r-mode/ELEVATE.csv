@@ -1,0 +1,8 @@
+item,reference_value,target,number,owner,status
+unmotivated_camera_moves,0 locked-off shots,0,count,ORCH-03,already at target
+unnamed_light_sources,hall fill unnamed in several wides,0,count,ORCH-04,open
+sustained_take_ge_20s,0; longest 18.288 s,1,boolean,ORCH-11,blocked by identity ASL unless declared
+sound_layers_per_scene,0 isolated diegetic layers,ref+1,count,ORCH-10,open
+skin_deltaE,painted wood flesh; no live skin,<=3 at colour lock,deltaE,ORCH-13,open
+visible_crew_tape_logos,not yet counted on every frame,0,count,ORCH-14,open
+asl_raise,median ASL 6.000 s already above 3.0 s,no raise,seconds,ORCH-11,not applicable
