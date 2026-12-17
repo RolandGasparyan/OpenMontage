@@ -104,3 +104,6 @@ venv/
 
 # Local Wan / diffusers GPU environment
 .venv-wan/
+
+# Private, local Studio request queue (including temporary queue writes)
+/studio/requests/
